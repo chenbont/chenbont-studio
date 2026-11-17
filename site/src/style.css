@@ -1,0 +1,514 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: dark --default;
+}
+
+/* ── 方案 C 专属:青紫渐变 + 玻璃拟态 ── */
+.grad-text {
+  background: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grad-cta {
+  background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+  border: none;
+  color: #fff;
+}
+.grad-cta:hover {
+  background: linear-gradient(90deg, #0891b2, #7c3aed);
+  color: #fff;
+}
+
+.glass {
+  background: oklch(1 0 0 / 0.06);
+  border: 1px solid oklch(1 0 0 / 0.1);
+  backdrop-filter: blur(6px);
+}
+
+.hero-bg {
+  background:
+    radial-gradient(600px 300px at 20% 0%, oklch(0.7 0.15 200 / 0.25), transparent),
+    radial-gradient(600px 300px at 80% 10%, oklch(0.65 0.2 310 / 0.25), transparent);
+}
+
+/* ── 主界面模拟图(对照真实 UI:品牌区 + 快捷操作 + 项目分组 + 会话标签 + 建议芯片) ── */
+.mock {
+  --mk-surface: #1a1d24;
+  --mk-muted: #242832;
+  --mk-hover: #3a404e;
+  --mk-edge: #2d3340;
+  --mk-content: #e7e8ec;
+  --mk-muted2: #bcbfc6;
+  --mk-subtle: #9ea2ab;
+  --mk-accent: #7c5cf0;
+  --mk-warning: #fbbf24;
+  --mk-run: #38bdf8;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #232833;
+  box-shadow: 0 24px 60px oklch(0 0 0 / 0.45);
+  background: var(--mk-muted);
+  color: var(--mk-content);
+  font-size: 11px;
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  height: 400px;
+  text-align: left;
+}
+.mock svg {
+  display: block;
+}
+.mock-side {
+  padding: 10px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.mock-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 10px;
+}
+.mock-logo {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+}
+.mock-brand-name {
+  font-weight: 700;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mock-brand-sub {
+  font-size: 9px;
+  color: var(--mk-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mock-qa {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 8px;
+}
+.mock-qa-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  color: var(--mk-muted2);
+}
+.mock-qa-row kbd {
+  margin-left: auto;
+  font-size: 8px;
+  color: var(--mk-subtle);
+  border: 1px solid var(--mk-edge);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-family: inherit;
+}
+.mock-section {
+  padding: 0 7px 3px;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mk-subtle);
+}
+.mock-proj {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  color: var(--mk-content);
+  font-weight: 600;
+}
+.mock-sess {
+  position: relative;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 6px 8px 6px 16px;
+  border-radius: 9px;
+  color: var(--mk-muted2);
+}
+.mock-sess.sel {
+  background: var(--mk-hover);
+  color: var(--mk-content);
+  border: 1px solid #4a5162;
+  padding: 5px 7px 5px 15px;
+}
+.mock-sess.sel::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 7px;
+  bottom: 7px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--mk-accent);
+}
+.mock-ava {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+}
+.mock-sess-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mock-sess-meta {
+  font-size: 10px;
+  color: var(--mk-subtle);
+}
+.mock-sess-meta.run {
+  color: var(--mk-run);
+}
+.mock-sess-meta.done {
+  color: var(--mk-accent);
+}
+.mock-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mock-tabs {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  padding: 6px 8px 0;
+  min-height: 28px;
+}
+.mock-tab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 8px 8px 0 0;
+  color: var(--mk-subtle);
+  background: transparent;
+  max-width: 46%;
+}
+.mock-tab span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mock-tab.on {
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-edge);
+  border-bottom: 0;
+  color: var(--mk-content);
+}
+.mock-tab i,
+.mock-etab i {
+  font-style: normal;
+  color: var(--mk-subtle);
+  font-size: 10px;
+}
+.mock-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.mock-chat {
+  flex: 1;
+  min-width: 0;
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-edge);
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.mock-user {
+  align-self: flex-end;
+  max-width: 80%;
+  background: rgb(113 113 122 / 0.28);
+  border-radius: 13px 13px 5px 13px;
+  padding: 6px 10px;
+}
+.mock-tool {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mk-muted2);
+  font-size: 10px;
+}
+.mock-tool code {
+  background: rgb(124 92 240 / 0.16);
+  color: #b3a0f7;
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+.mock-tool-path {
+  flex: 1;
+  background: rgb(44 49 60 / 0.5);
+  border-radius: 7px;
+  padding: 2px 8px;
+  color: var(--mk-muted2);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mock-tick {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--mk-accent);
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg>') center / contain no-repeat;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg>') center / contain no-repeat;
+}
+.mock-assist {
+  color: var(--mk-content);
+  line-height: 1.65;
+}
+.mock-appr {
+  border: 1px solid #5f636e;
+  background: var(--mk-surface);
+  border-radius: 14px;
+  padding: 8px 10px;
+  font-size: 10px;
+  box-shadow: 0 12px 30px oklch(0 0 0 / 0.35);
+}
+.mock-appr-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mk-warning);
+  font-weight: 600;
+}
+.mock-appr-count {
+  background: rgb(251 191 36 / 0.15);
+  border-radius: 999px;
+  padding: 0 6px;
+}
+.mock-appr-tool {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.mock-appr-tool code {
+  background: rgb(251 191 36 / 0.15);
+  color: var(--mk-warning);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+}
+.mock-appr-path {
+  flex: 1;
+  background: rgb(44 49 60 / 0.5);
+  border-radius: 7px;
+  padding: 2px 8px;
+  color: var(--mk-muted2);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mock-appr-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--mk-edge);
+  margin-top: 8px;
+  padding-top: 6px;
+}
+.mock-appr-scope {
+  color: var(--mk-subtle);
+}
+.mock-appr-foot > div {
+  display: flex;
+  gap: 6px;
+}
+.mock-appr-foot span {
+  border-radius: 6px;
+  padding: 3px 10px;
+}
+.mock-deny {
+  color: var(--mk-muted2);
+}
+.mock-allow {
+  background: var(--mk-warning);
+  color: #1a1d24;
+  font-weight: 600;
+}
+.mock-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.mock-chips span {
+  border: 1px solid var(--mk-edge);
+  background: rgb(255 255 255 / 0.03);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 10px;
+  color: var(--mk-muted2);
+}
+.mock-chips span:first-child {
+  border-color: rgb(124 92 240 / 0.55);
+  color: #b3a0f7;
+}
+.mock-composer {
+  border: 1px solid #5f636e;
+  background: var(--mk-surface);
+  border-radius: 14px;
+  padding: 8px 10px 6px;
+  margin-top: auto;
+}
+.mock-ph {
+  color: var(--mk-subtle);
+}
+.mock-crow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 7px;
+}
+.mock-model {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--mk-edge);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10px;
+  color: var(--mk-muted2);
+}
+.mock-send {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  background: var(--mk-accent);
+  color: #fff;
+}
+.mock-ide {
+  width: 30%;
+  flex: none;
+  background: var(--mk-muted);
+  border-left: 1px solid var(--mk-edge);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* 右栏顶部图标栏（对照真实 RightPanel:文件 / Git / 终端 / 浏览器 / 编排 / 项目反馈 / 数据库） */
+.mock-rail {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--mk-edge);
+  color: var(--mk-subtle);
+}
+.mock-rail span {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 5px;
+}
+.mock-rail span.on {
+  background: rgb(124 92 240 / 0.2);
+  color: var(--mk-accent);
+}
+.mock-etab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  font-size: 10px;
+  color: var(--mk-muted2);
+  border-bottom: 1px solid var(--mk-edge);
+}
+.mock-etab .mock-fileic {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: rgb(16 185 129 / 0.18);
+  color: #34d399;
+  font-size: 8px;
+  font-weight: 700;
+}
+.mock-etab span:last-of-type {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mock-etab i {
+  margin-left: auto;
+}
+.mock-tree {
+  padding: 6px 4px;
+  font-size: 11px;
+  overflow: hidden;
+}
+.mock-tree > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2.5px 6px;
+  border-radius: 6px;
+  color: var(--mk-muted2);
+  white-space: nowrap;
+}
+.mock-tree > div.on {
+  background: rgb(124 92 240 / 0.16);
+  color: var(--mk-content);
+}
+.mock-tree i {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  margin-left: auto;
+  flex: none;
+}
+.dot-create {
+  background: var(--mk-accent);
+}
+.dot-modify {
+  background: #a78bfa;
+}
+@media (max-width: 680px) {
+  .mock {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .mock-side,
+  .mock-ide {
+    display: none;
+  }
+  .mock-chat {
+    border-radius: 0;
+    border: 0;
+  }
+}

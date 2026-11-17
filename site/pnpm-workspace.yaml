@@ -1,0 +1,6 @@
+packages:
+  - "."
+
+# www 独立于 mcode workspace,自行批准 esbuild 的 postinstall
+allowBuilds:
+  esbuild: true

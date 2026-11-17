@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>晨邦智研（Chenbont Studio）— 智能开发工作台</title>
+    <meta name="description" content="晨邦智研（Chenbont Studio）：为 AI 编程打造的桌面工作台，多引擎、自配模型、10+ 界面语言，每个回合都透明可控。" />
+  </head>
+  <body class="min-h-screen bg-base-100 text-base-content">
+    <!-- 导航栏 -->
+    <header class="navbar glass sticky top-0 z-20 rounded-none px-4 sm:px-8">
+      <a class="flex items-center gap-2 font-bold text-lg" href="#">
+        <span class="w-7 h-7 rounded-md grad-cta inline-block"></span>
+        <span>Chenbont Studio</span>
+      </a>
+      <nav class="menu menu-horizontal gap-1 ml-6 text-sm max-sm:hidden">
+        <li><a href="#features" data-i18n="nav.features">功能</a></li>
+        <li><a href="#download" data-i18n="nav.download">下载</a></li>
+      </nav>
+      <div class="ml-auto flex items-center gap-2">
+        <button id="lang-toggle" class="btn btn-ghost btn-sm" aria-label="Switch language">EN</button>
+        <a class="btn btn-sm grad-cta max-sm:hidden" href="#download" data-i18n="nav.cta">立即体验</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-bg relative overflow-hidden px-6 pt-16 pb-12 text-center sm:pt-24">
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">
+        <span data-i18n="hero.line1">写代码的方式,</span><br />
+        <span class="grad-text" data-i18n="hero.line2">正在被重新定义</span>
+      </h1>
+      <p class="opacity-70 mt-5 max-w-md mx-auto" data-i18n="hero.sub">
+        Chenbont Studio（晨邦智研）——为 AI 编程打造的桌面工作台，每个回合都透明可控，模型由你配置。
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 mt-8">
+        <a class="btn grad-cta btn-wide shadow-lg" href="#download" data-i18n="hero.download">免费下载</a>
+        <a class="btn btn-ghost" href="#features" data-i18n="hero.more">了解功能</a>
+      </div>
+      <div class="flex flex-wrap justify-center gap-5 mt-5 text-xs opacity-50">
+        <span data-i18n="hero.point1">✓ 多引擎会话</span>
+        <span data-i18n="hero.point2">✓ 自配模型</span>
+        <span data-i18n="hero.point3">✓ 工具审批与撤销</span>
+        <span data-i18n="hero.point4">✓ 手机远程控制</span>
+        <span data-i18n="hero.point5">✓ 12 种界面语言</span>
+      </div>
+    </section>
+
+    <!-- 主界面模拟图(对照真实 UI:品牌区 + 快捷操作 + 项目分组 + 会话标签 + 建议芯片) -->
+    <section class="px-6 sm:px-14 pb-4">
+      <div class="mock max-w-4xl mx-auto" role="img" aria-label="Chenbont Studio 主界面预览">
+        <div class="mock-side">
+          <div class="mock-brand">
+            <span class="mock-logo"></span>
+            <div style="min-width:0">
+              <div class="mock-brand-name">Chenbont Studio</div>
+              <div class="mock-brand-sub" data-i18n="mock.brand.sub">晨邦智研智能开发工作台</div>
+            </div>
+          </div>
+          <div class="mock-qa">
+            <div class="mock-qa-row">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span data-i18n="mock.qa.new">新建会话</span>
+              <kbd>Ctrl N</kbd>
+            </div>
+            <div class="mock-qa-row">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span data-i18n="mock.qa.search">搜索</span>
+              <kbd>Ctrl K</kbd>
+            </div>
+            <div class="mock-qa-row">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>
+              <span data-i18n="mock.qa.phone">远程控制</span>
+            </div>
+            <div class="mock-qa-row">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span data-i18n="mock.qa.sched">定时任务</span>
+            </div>
+          </div>
+          <div class="mock-section" data-i18n="mock.sb.section">项目</div>
+          <div class="mock-proj">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <span>chenbont-studio</span>
+          </div>
+          <div class="mock-sess">
+            <span class="mock-ava" style="background:#8b5cf6">C</span>
+            <div style="min-width:0">
+              <div class="mock-sess-name" data-i18n="mock.sb.s1">修复审批超时</div>
+              <div class="mock-sess-meta run" data-i18n="mock.sb.s1meta">运行中 · 2m</div>
+            </div>
+          </div>
+          <div class="mock-sess sel">
+            <span class="mock-ava" style="background:#0ea5e9">C</span>
+            <div style="min-width:0">
+              <div class="mock-sess-name" data-i18n="mock.sb.s2">审批自动允许名单</div>
+              <div class="mock-sess-meta done" data-i18n="mock.sb.s2meta">已完成 ✓</div>
+            </div>
+          </div>
+          <div class="mock-sess">
+            <span class="mock-ava" style="background:#f59e0b">M</span>
+            <div style="min-width:0">
+              <div class="mock-sess-name" data-i18n="mock.sb.s3">移动端会话接力</div>
+              <div class="mock-sess-meta" data-i18n="mock.sb.s3meta">3 小时前</div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-right">
+          <div class="mock-tabs">
+            <div class="mock-tab">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M8 4h8"/></svg>
+              <span data-i18n="mock.sb.s1">修复审批超时</span>
+            </div>
+            <div class="mock-tab on">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M8 4h8"/></svg>
+              <span data-i18n="mock.sb.s2">审批自动允许名单</span>
+              <i>×</i>
+            </div>
+          </div>
+          <div class="mock-body">
+            <div class="mock-chat">
+              <div class="mock-user" data-i18n="mock.user">帮我重构审批桥,加上自动超时</div>
+              <div class="mock-tool">
+                <code data-i18n="mock.tool.read">读取</code>
+                <span class="mock-tool-path" data-i18n="mock.ap.path">apps/desktop/src/main/claude/ApprovalBridge.ts</span>
+                <i class="mock-tick"></i>
+              </div>
+              <p class="mock-assist" data-i18n="mock.assist">已定位:ApprovalBridge 没有超时逻辑。方案是为每个待审批请求挂计时器,超时后自动拒绝并引导模型先做其余工作。</p>
+              <div class="mock-appr">
+                <div class="mock-appr-head">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                  <span data-i18n="mock.ap.title">审批 · 写入文件</span>
+                  <span class="mock-appr-count">1/1</span>
+                </div>
+                <div class="mock-appr-tool">
+                  <code>Write</code>
+                  <span class="mock-appr-path" data-i18n="mock.ap.path">apps/desktop/src/main/claude/ApprovalBridge.ts</span>
+                </div>
+                <div class="mock-appr-foot">
+                  <span class="mock-appr-scope" data-i18n="mock.ap.scope">仅本次 ▾</span>
+                  <div>
+                    <span class="mock-deny" data-i18n="mock.ap.deny">拒绝</span>
+                    <span class="mock-allow" data-i18n="mock.ap.allow">允许</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-chips">
+                <span data-i18n="mock.chip.c1">继续</span>
+                <span data-i18n="mock.chip.c2">按建议执行</span>
+                <span data-i18n="mock.chip.c3">全部修复</span>
+                <span data-i18n="mock.chip.c4">复查</span>
+              </div>
+              <div class="mock-composer">
+                <div class="mock-ph" data-i18n="mock.composer.ph">发送消息…(@ 引用文件 / 命令 · 粘贴图片)</div>
+                <div class="mock-crow">
+                  <span class="mock-model">
+                    <span data-i18n="mock.composer.model">Pi · 自配模型</span>
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                  <span class="mock-send">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="mock-ide">
+              <div class="mock-rail">
+                <span class="on" title="文件"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg></span>
+                <span title="Git"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M8 5h6a4 4 0 0 1 4 4v1"/></svg></span>
+                <span title="终端"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>
+                <span title="浏览器"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg></span>
+                <span title="项目反馈"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3.3-6.5"/><path d="M12 8v4l2.5 1.5"/></svg></span>
+                <span title="数据库"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+                <span title="编排"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 6h8M7.5 8l3.5 8M16.5 8 13 16"/></svg></span>
+              </div>
+              <div class="mock-etab"><span class="mock-fileic">V</span><span>Home.vue</span><i>×</i></div>
+              <div class="mock-tree">
+                <div>
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  <span>src</span>
+                </div>
+                <div style="padding-left:22px">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  <span>main</span>
+                </div>
+                <div style="padding-left:38px">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  <span>claude</span>
+                </div>
+                <div class="on" style="padding-left:54px">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>
+                  <span>ApprovalBridge.ts</span>
+                  <i class="dot-create"></i>
+                </div>
+                <div style="padding-left:54px">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>
+                  <span>RuntimeManager.ts</span>
+                  <i class="dot-modify"></i>
+                </div>
+                <div style="padding-left:22px">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+                  <span>store</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能 -->
+    <section id="features" class="px-6 sm:px-14 py-12 scroll-mt-16">
+      <h2 class="text-2xl sm:text-3xl font-bold text-center mb-8" data-i18n="features.title">为什么选择 Chenbont Studio</h2>
+      <div class="grid sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+        <div class="glass rounded-2xl p-5">
+          <div class="font-semibold grad-text text-sm mb-1" data-i18n="f1.t">安全可控</div>
+          <p class="text-sm opacity-70" data-i18n="f1.d">工具审批、文件快照、一键撤销本轮改动,每个回合都看得见、审得了、撤得回。</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="font-semibold grad-text text-sm mb-1" data-i18n="f2.t">多引擎自由</div>
+          <p class="text-sm opacity-70" data-i18n="f2.d">Claude Code、Pi、Codex、OpenCode 四种引擎随任务切换,同一套三栏界面全接管,会话历史共存一处。</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="font-semibold grad-text text-sm mb-1" data-i18n="f3.t">手机远程控制</div>
+          <p class="text-sm opacity-70" data-i18n="f3.d">扫码配对即连,或经官方中继在任意网络远程控制本机——手机上看会话、发消息、处理审批,不占工位。</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="font-semibold grad-text text-sm mb-1" data-i18n="f4.t">计划模式</div>
+          <p class="text-sm opacity-70" data-i18n="f4.d">先看方案再动手:模型给出完整计划,你批准后才执行,随时回炉重谈。</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="font-semibold grad-text text-sm mb-1" data-i18n="f5.t">完整 IDE</div>
+          <p class="text-sm opacity-70" data-i18n="f5.d">Monaco 编辑器、文件树、多仓库 Git、终端、内嵌浏览器、LSP、GitHub PR/Issue、项目反馈收件箱,右栏一体可拖拽。</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="font-semibold grad-text text-sm mb-1" data-i18n="f6.t">自动化与编排</div>
+          <p class="text-sm opacity-70" data-i18n="f6.d">定时任务按天/周/月/间隔运行,可分解的任务自动拆成多 agent 并行编排,任务图画布实时看进展。</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="font-semibold grad-text text-sm mb-1" data-i18n="f7.t">插件与 MCP</div>
+          <p class="text-sm opacity-70" data-i18n="f7.d">插件市场安装 skills / 命令 / 子代理,MCP server 即插即用,能力随时扩展。</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="font-semibold grad-text text-sm mb-1" data-i18n="f8.t">工作树会话</div>
+          <p class="text-sm opacity-70" data-i18n="f8.d">在隔离的 git worktree 中并行开会话,互不干扰,一键合并回主分支。</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="font-semibold grad-text text-sm mb-1" data-i18n="f9.t">数据库与 AI SQL</div>
+          <p class="text-sm opacity-70" data-i18n="f9.d">内置 SQLite / MySQL / PostgreSQL 客户端,用一句话让 AI 生成 SQL,随手查数据。</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="font-semibold grad-text text-sm mb-1" data-i18n="f10.t">12 种界面语言</div>
+          <p class="text-sm opacity-70" data-i18n="f10.d">中文、英文、阿拉伯语、德语、西班牙语、法语、印尼语、日语、韩语、葡萄牙语、俄语、越南语。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下载 -->
+    <section id="download" class="px-6 sm:px-14 py-12 scroll-mt-16">
+      <h2 class="text-2xl sm:text-3xl font-bold text-center" data-i18n="download.title">立即下载</h2>
+      <p class="text-center opacity-60 mt-2 mb-8 text-sm" data-i18n="download.sub">选择你的平台</p>
+      <div class="grid sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+        <div class="card bg-base-200 border border-base-300">
+          <div class="card-body items-center text-center gap-3">
+            <div class="font-semibold" data-i18n="dl.winName">Windows</div>
+            <p class="text-xs opacity-50" data-i18n="dl.winArch">Windows 10 / 11 · x64</p>
+            <span class="btn btn-sm btn-disabled opacity-60" data-i18n="dl.comingSoon">敬请期待</span>
+          </div>
+        </div>
+        <div class="card bg-base-200 border border-base-300">
+          <div class="card-body items-center text-center gap-3">
+            <div class="font-semibold" data-i18n="dl.macName">macOS</div>
+            <p class="text-xs opacity-50" data-i18n="dl.macSub">Apple Silicon（M 系列） · Intel</p>
+            <span class="btn btn-sm btn-disabled opacity-60" data-i18n="dl.comingSoon">敬请期待</span>
+          </div>
+        </div>
+        <div class="card bg-base-200 border border-base-300">
+          <div class="card-body items-center text-center gap-3">
+            <div class="font-semibold" data-i18n="dl.linuxName">Linux</div>
+            <p class="text-xs opacity-50" data-i18n="dl.linuxSub">AppImage · deb · x64</p>
+            <!-- href 由 main.ts 按版本号注入 -->
+            <a class="btn btn-sm grad-cta" href="#download" data-dl="linux-appimage" data-i18n="dl.linux">下载 AppImage 版</a>
+            <a class="link link-hover text-xs opacity-60" href="#download" data-dl="linux-deb" data-i18n="dl.linuxDeb">下载 .deb 安装包</a>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-xs opacity-40 mt-5" data-i18n="download.note">当前版本 <span data-version>1.0.0</span> · 自动更新已内置,安装后无需手动升级。</p>
+      <div class="card bg-base-200 border border-base-300 max-w-4xl mx-auto mt-6">
+        <div class="card-body items-center text-center gap-2">
+          <div class="font-semibold text-lg" data-i18n="relay.title">中继服务</div>
+          <p class="text-sm opacity-60" data-i18n="relay.desc">产品永久免费。手机远程控制经官方中继,在任意网络都能连上本机（邮箱验证码登录）。</p>
+          <div class="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto mt-2 w-full text-left">
+            <div class="card bg-base-300/50 border-2 border-accent p-4">
+              <div class="font-semibold" data-i18n="relay.freeName">产品免费</div>
+              <div class="text-lg font-bold grad-text mt-1" data-i18n="relay.freePrice">¥0 / 永久</div>
+              <ul class="text-xs opacity-70 space-y-1 mt-2">
+                <li data-i18n="relay.freeC1">完整 IDE + 四种引擎</li>
+                <li data-i18n="relay.freeC2">扫码配对即连</li>
+                <li data-i18n="relay.freeC3">P2P 直连流量免费</li>
+              </ul>
+            </div>
+            <div class="card bg-base-300/50 border border-base-300 p-4">
+              <div class="font-semibold" data-i18n="relay.proName">官方中继 · 中转流量</div>
+              <div class="text-lg font-bold grad-text mt-1" data-i18n="relay.proPrice">每月免费额度</div>
+              <ul class="text-xs opacity-70 space-y-1 mt-2">
+                <li data-i18n="relay.proC1">每月赠送免费中转流量</li>
+                <li data-i18n="relay.proC2">超出部分按 GB 低标准计费</li>
+                <li data-i18n="relay.proC3">钱包余额充值,用量实时可见</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer footer-center text-sm opacity-50 p-5 border-t border-base-300">
+      <p>© 2026 晨邦智研（Chenbont Studio）</p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

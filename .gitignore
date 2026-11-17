@@ -19,3 +19,11 @@ Thumbs.db
 *.apk
 *.zip
 checksums.txt
+
+# 官网(Vite)构建产物与本地依赖
+site/node_modules/
+site/dist/
+site/_preview.log
+# 下载包体积大,仅由发布流程临时放入,不进 git
+site/public/downloads/*.deb
+site/public/downloads/*.AppImage
